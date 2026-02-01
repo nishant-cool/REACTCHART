@@ -1,23 +1,30 @@
-import logo from './logo.svg';
 import './App.css';
+import { lazy, Suspense, useState } from 'react';
+import TodoList from './components/UI/todo';
+import { Route, Routes } from 'react-router-dom';
+import UserList from './components/UI/userList';
+import Parent from './components/UI/callback/Parent';
+import InputFocus from './components/UI/ref';
+import CreateProfile from './components/UI/Forms/createProfile';  
+const Chart = lazy(()=> import('./components/UI/Chart/analytics')) 
+const LineChar = lazy(()=> import('./components/UI/Chart/Line'))
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{marginTop:"50px", justifyContent:"center", alignItems:"center", display:"flex"}}>
+      <Suspense fallback ={<p>Loading...</p>}>
+      <Routes>
+     <Route path='/' element={<TodoList/>}></Route>
+      <Route path='/userList' element={<UserList/>}></Route>
+      <Route path='/Parent' element ={<Parent/>}></Route>
+      <Route path='/ref' element ={<InputFocus/>}></Route>
+      <Route path='/profile' element={<CreateProfile/>} ></Route>
+     
+      <Route path='/Chart' element={<Chart/>} ></Route>
+      <Route path='/LineChart' element={<LineChar/>} ></Route>
+      </Routes>
+       </Suspense>
+
     </div>
   );
 }
